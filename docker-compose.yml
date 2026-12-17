@@ -1,0 +1,26 @@
+services:
+  # база данных
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: reading_errors
+    ports:
+      - "3307:3306"          # 3307 на компьютере -> 3306 внутри контейнера
+    volumes:
+      - mysql_data:/var/lib/mysql                  # здесь хранятся данные
+      - ./db:/docker-entrypoint-initdb.d:ro        # init.sql выполнится при первом запуске
+
+  # наше приложение
+  api:
+    build: ./api
+    environment:
+      DB_HOST: db          
+    ports:
+      - "8000:8000"   
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
