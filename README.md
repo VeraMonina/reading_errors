@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Ошибки при чтении у детей
 
 База данных для исследования: дети из разных групп (норма, дислексия) читают тексты вслух,
@@ -84,3 +85,6 @@ http://localhost:8000/docs#/
 ![alt text](image-4.png)
 ![alt text](image-5.png)
 ![alt text](image-6.png)
+=======
+# reading_errors
+>>>>>>> 1db82293384844abcedf4d741ce44ba24086caff
